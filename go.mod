@@ -5,7 +5,7 @@ go 1.27.3
 require (
 	github.com/hashicorp/go-plugin v1.6.3
 	github.com/metruzanca/nanoflux/pluginapi v0.0.0
-	github.com/metruzanca/old-reddit-client v0.2.0
+	github.com/metruzanca/old-reddit-client v0.3.0
 	golang.org/x/net v0.62.0
 )
 
