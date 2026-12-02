@@ -7,6 +7,8 @@ import (
 
 	"golang.org/x/net/publicsuffix"
 
+	oldreddit "github.com/metruzanca/old-reddit-client"
+
 	"github.com/metruzanca/nanoflux/pluginapi"
 )
 
@@ -77,7 +79,7 @@ func destinationDomain(raw string) string {
 	if domain, err := publicsuffix.EffectiveTLDPlusOne(host); err == nil {
 		host = domain
 	}
-	if isRedditHost(host) || isRedditMediaHost(host) {
+	if oldreddit.IsRedditHost(host) || oldreddit.IsRedditMediaHost(host) {
 		return ""
 	}
 	return host
@@ -163,17 +165,17 @@ func linkDedupeKey(dest, author string) string {
 // gallery or a video, so the destination is the stronger signal.
 func itemKind(it pluginapi.Item) pluginapi.ItemKind {
 	if dest, ok := summaryDestination(it.Summary); ok {
-		if _, ok := galleryID(dest); ok {
+		if _, ok := oldreddit.GalleryID(dest); ok {
 			return pluginapi.KindGallery
 		}
-		if isImageURL(dest) {
+		if oldreddit.IsImagePathURL(dest) {
 			return pluginapi.KindImage
 		}
-		host := hostOf(dest)
+		host := oldreddit.HostOf(dest)
 		if host == "v.redd.it" {
 			return pluginapi.KindVideo
 		}
-		if !isRedditHost(host) && !isRedditMediaHost(host) {
+		if !oldreddit.IsRedditHost(host) && !oldreddit.IsRedditMediaHost(host) {
 			return pluginapi.KindLink
 		}
 	}
@@ -186,7 +188,7 @@ func itemKind(it pluginapi.Item) pluginapi.ItemKind {
 	if isImagePost(it.Summary, it.ImageURL, it.Title) {
 		return pluginapi.KindImage
 	}
-	if it.ImageURL != "" && isImageURL(it.ImageURL) {
+	if it.ImageURL != "" && oldreddit.IsImagePathURL(it.ImageURL) {
 		return pluginapi.KindImage
 	}
 	return pluginapi.KindText

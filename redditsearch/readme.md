@@ -4,9 +4,11 @@ Read subreddits, user profiles, and searches as feeds. Reddit's pages have no
 RSS/Atom feed and require a logged-in session, so this plugin reads
 `old.reddit.com`'s HTML with your account and turns the results into feed items.
 
-The plugin is self-contained: it owns fetching, URL policy, discovery,
-cross-feed identity, attribution, card kinds, and modal media handling. It
-replaces the legacy reddit plugin.
+The plugin ships as one binary. Reddit fetching, URL shapes, session handling
+and media resolution live in
+[`old-reddit-client`](https://github.com/metruzanca/old-reddit-client)↗; the
+plugin adds nanoflux's discovery, cross-feed identity, attribution, card kinds
+and modal media handling.
 
 ## Subreddit and user feeds
 

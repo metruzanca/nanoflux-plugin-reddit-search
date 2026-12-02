@@ -3,6 +3,8 @@ package redditsearch
 import (
 	"strings"
 
+	oldreddit "github.com/metruzanca/old-reddit-client"
+
 	"github.com/metruzanca/nanoflux/pluginapi"
 )
 
@@ -70,7 +72,8 @@ func (p *Plugin) Settings() []pluginapi.SettingField {
 
 // Configure caches the account the host pushed. It drops any cached login
 // session and account name, since the credentials may have changed, then starts
-// a background lookup of the account the new session belongs to.
+// a background lookup of the account the new session belongs to. The library
+// client's gallery cache is kept.
 func (p *Plugin) Configure(values map[string]string) {
 	cfg := Config{
 		Username:    strings.TrimSpace(values["username"]),
@@ -80,10 +83,20 @@ func (p *Plugin) Configure(values map[string]string) {
 	}
 	p.mu.Lock()
 	p.cfg = cfg
-	p.session = ""
 	p.account = ""
 	p.accountFetching = false
+	client := p.client
 	p.mu.Unlock()
+
+	if client == nil {
+		client = p.oldClient()
+	}
+	client.SetAuth(oldreddit.Auth{
+		Session:  cfg.Session,
+		Username: cfg.Username,
+		Password: cfg.Password,
+	})
+	client.SetOptions(oldreddit.Options{IncludeNSFW: cfg.IncludeNSFW})
 	p.maybeFetchAccount()
 }
 

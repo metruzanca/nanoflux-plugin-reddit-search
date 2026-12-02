@@ -210,27 +210,6 @@ func TestRenderImage(t *testing.T) {
 	}
 }
 
-func TestRenderGallery(t *testing.T) {
-	old := EmbedBaseURL
-	EmbedBaseURL = "https://embed.test"
-	t.Cleanup(func() { EmbedBaseURL = old })
-
-	h := &fakeHost{do: func(context.Context, pluginapi.HTTPRequest) (pluginapi.HTTPResponse, error) {
-		return pluginapi.HTTPResponse{Status: 200, Body: []byte(`<img src="https://preview.redd.it/abc123def.jpg?width=1080">`)}, nil
-	}}
-	p := &Plugin{}
-	m, err := p.Render(context.Background(), pluginapi.RenderRequest{
-		Link:    "https://www.reddit.com/r/pics/comments/1a/pic/",
-		Summary: `<a href="https://www.reddit.com/gallery/abc">[link]</a>`,
-	}, h)
-	if err != nil {
-		t.Fatalf("Render: %v", err)
-	}
-	if len(m.Gallery) != 1 || m.Gallery[0] != "https://i.redd.it/abc123def.jpg" {
-		t.Fatalf("media = %+v", m)
-	}
-}
-
 func TestBypassProxy(t *testing.T) {
 	p := &Plugin{}
 	if !p.Match(mustURL(t, "https://i.redd.it/x.jpeg"), pluginapi.CapBypassProxy) {

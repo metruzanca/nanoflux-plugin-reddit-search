@@ -4,9 +4,10 @@
 // configured account (or a pasted session cookie) and scrapes old.reddit.com
 // search results and subreddit and user /new listings.
 //
-// The plugin is self-contained. It also carries reddit URL policy, discovery,
-// attribution, cross-feed identity, card kinds and modal media handling, so it
-// fully replaces the legacy reddit plugin.
+// The reddit scraping lives in github.com/metruzanca/old-reddit-client. This
+// plugin adds nanoflux's URL policy, discovery, attribution, cross-feed
+// identity, card kinds and modal media handling, so it fully replaces the
+// legacy reddit plugin.
 //
 // Build it and drop the binary into the host's plugins directory
 // (NF_PLUGINS_DIR, ./plugins by default):
