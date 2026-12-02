@@ -26,7 +26,7 @@ func (p *Plugin) Render(ctx context.Context, req pluginapi.RenderRequest, h plug
 		Destination: dest,
 	})
 	return pluginapi.Media{
-		SourceURL: m.SourceURL,
+		SourceURL: m.ExternalURL,
 		EmbedSrc:  m.EmbedURL,
 		Gallery:   m.Images,
 	}, nil
