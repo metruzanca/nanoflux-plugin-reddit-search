@@ -5,7 +5,7 @@ go 1.27.3
 require (
 	github.com/hashicorp/go-plugin v1.6.3
 	github.com/metruzanca/nanoflux/pluginapi v0.0.0
-	github.com/metruzanca/old-reddit-client v0.0.0
+	github.com/metruzanca/old-reddit-client v0.1.0
 	golang.org/x/net v0.62.0
 )
 
@@ -26,5 +26,3 @@ require (
 )
 
 replace github.com/metruzanca/nanoflux/pluginapi => ../../pluginapi
-
-replace github.com/metruzanca/old-reddit-client => ../../../old-reddit-client

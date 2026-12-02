@@ -17,9 +17,8 @@ GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o ../nanoflux-plugin-reddit-sear
 ```
 
 The scraping library lives in
-[`old-reddit-client`](https://github.com/metruzanca/old-reddit-client)↗. Until
-the library is tagged, `go.mod` replaces it with a sibling checkout at
-`../../../old-reddit-client`.
+[`old-reddit-client`](https://github.com/metruzanca/old-reddit-client)↗ and is
+pinned in `go.mod`.
 
 The binary lands in `nanoflux/plugins/`. Restart nanoflux; the log should show
 `registered external plugin reddit-search`.
