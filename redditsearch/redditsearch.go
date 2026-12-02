@@ -3,7 +3,7 @@
 // login-gated, so the plugin reads old.reddit.com's HTML with a logged-in
 // session and turns the results into a feed.
 //
-// The scraping, URL shapes, session handling and media resolution live in the
+// The fetching, URL shapes, session handling and media resolution live in the
 // github.com/metruzanca/old-reddit-client library. This package is the nanoflux
 // adapter: it maps library posts to plugin items, owns the HTML summaries and
 // card classification nanoflux renders, and maps library errors to the plugin
@@ -159,7 +159,7 @@ func (*Plugin) FeedToken(feedURL string) string {
 	return oldreddit.TargetToken(feedURL)
 }
 
-// Fetch dispatches on the URL shape: a search page is scraped from the search
+// Fetch dispatches on the URL shape: a search page is fetched from the search
 // results, and a subreddit/user posts feed from its /new listing.
 func (p *Plugin) Fetch(ctx context.Context, req pluginapi.FetchRequest, h pluginapi.Host) (pluginapi.Result, error) {
 	if canonical := oldreddit.CanonicalSearchURL(req.URL); canonical != "" {
@@ -172,7 +172,7 @@ func (p *Plugin) Fetch(ctx context.Context, req pluginapi.FetchRequest, h plugin
 	return p.fetchListing(ctx, target, h)
 }
 
-// fetchSearch scrapes one page of search results into feed items, newest first.
+// fetchSearch fetches one page of search results into feed items, newest first.
 // It returns the next-page URL for "load older" when reddit offers one.
 func (p *Plugin) fetchSearch(ctx context.Context, canonical string, h pluginapi.Host) (pluginapi.Result, error) {
 	if !p.loadConfig().Complete() {
@@ -195,7 +195,7 @@ func (p *Plugin) fetchSearch(ctx context.Context, canonical string, h pluginapi.
 	}, nil
 }
 
-// fetchListing scrapes a subreddit or user posts listing. There is no .rss
+// fetchListing fetches a subreddit or user posts listing. There is no .rss
 // fallback: the listing is the only fetch path, so a missing or expired session
 // is an error the feed card surfaces until the operator fixes it.
 func (p *Plugin) fetchListing(ctx context.Context, target oldreddit.Target, h pluginapi.Host) (pluginapi.Result, error) {

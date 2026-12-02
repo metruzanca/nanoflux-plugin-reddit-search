@@ -226,7 +226,7 @@ func TestFetchListing(t *testing.T) {
 		t.Errorf("feed = %+v", res.Feed)
 	}
 	if !strings.Contains(h.lastReq.URL, "old.reddit.com/r/golang/new/") {
-		t.Errorf("scrape URL = %q", h.lastReq.URL)
+		t.Errorf("listing URL = %q", h.lastReq.URL)
 	}
 	if !strings.Contains(h.lastReq.Headers["Cookie"], "reddit_session=abc") || !strings.Contains(h.lastReq.Headers["Cookie"], "over18=1") {
 		t.Errorf("Cookie = %q", h.lastReq.Headers["Cookie"])

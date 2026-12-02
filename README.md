@@ -16,7 +16,7 @@ cd nanoflux/plugins/reddit-search
 GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o ../nanoflux-plugin-reddit-search .
 ```
 
-The scraping library lives in
+The reddit client lives in
 [`old-reddit-client`](https://github.com/metruzanca/old-reddit-client)↗ and is
 pinned in `go.mod`.
 
