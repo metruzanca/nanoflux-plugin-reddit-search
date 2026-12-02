@@ -149,7 +149,7 @@ func (*Plugin) Discover(_ context.Context, pageURL string, _ pluginapi.Host) ([]
 // normalized to its /new listing. It is idempotent and returns other URLs
 // unchanged.
 func (*Plugin) CanonicalizeFeedURL(raw string) string {
-	return oldreddit.CanonicalizeFeedURL(raw)
+	return oldreddit.CanonicalizeURL(raw)
 }
 
 // FeedToken returns the "r/<sub>" or "u/<name>" token a reddit feed URL
