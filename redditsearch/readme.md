@@ -58,15 +58,11 @@ For example, `subreddit:aww site:imgur.com dog`.
 
 ## Session
 
-Reddit's search and listing pages are login-gated. Two ways to sign in, set on
-the admin plugins page:
+Reddit's search and listing pages are login-gated. Set the `reddit_session`
+cookie on the admin plugins page: log in to `old.reddit.com` in a browser, open
+DevTools → Application → Cookies, and paste the `reddit_session` value.
 
-- **`reddit_session` cookie (recommended).** Log in to `old.reddit.com` in a
-  browser, open DevTools → Application → Cookies, and paste the `reddit_session`
-  value. This is what the built-in X plugin does, and it is the reliable path.
-- **Username and password.** The plugin attempts reddit's form login. Reddit now
-  protects login with a captcha and 2FA, so this is best-effort; if the account
-  needs either, use the cookie instead.
+There is no username/password login.
 
 ### Include NSFW results
 

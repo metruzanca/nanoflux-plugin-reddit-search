@@ -13,14 +13,6 @@ func TestSessionHelpShowsAccount(t *testing.T) {
 	}
 }
 
-func TestSessionHelpShowsUsername(t *testing.T) {
-	p := &Plugin{cfg: Config{Username: "ExampleUser"}}
-	help := p.sessionHelp()
-	if !strings.Contains(help, "Logging in as u/ExampleUser") {
-		t.Fatalf("help = %q", help)
-	}
-}
-
 func TestSettingsShowsSignedInAccount(t *testing.T) {
 	p := &Plugin{account: "ExampleUser"}
 	var sessionHelp string

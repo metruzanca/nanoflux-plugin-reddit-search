@@ -36,8 +36,8 @@ https://www.reddit.com/r/golang/.rss
 https://www.reddit.com/user/someone/submitted.rss
 ```
 
-Then set the account on nanoflux's admin plugins page: paste a `reddit_session`
-cookie (recommended), or a username and password. See the plugin's docs in the
-app for the supported search parameters and feed behavior.
+Then set the account on nanoflux's admin plugins page by pasting a
+`reddit_session` cookie. See the plugin's docs in the app for the supported
+search parameters and feed behavior.
 
 A session is required. There is no `.rss` fetch path.

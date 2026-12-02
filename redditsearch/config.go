@@ -12,48 +12,27 @@ import (
 // the plugin by the host through Configure (the admin edits it in the app), not
 // read from a file or environment.
 //
-// Reddit's old.reddit login now redirects to a reCAPTCHA-protected page, so a
-// username/password login from a headless process is best-effort. A pasted
-// reddit_session cookie is the reliable path and takes precedence when set.
+// The plugin reads reddit with a pasted reddit_session cookie. There is no
+// username/password login.
 type Config struct {
-	// Username and Password are the account credentials used to attempt a
-	// session login. Ignored when Session is set.
-	Username string
-	Password string
 	// Session is the value of the reddit_session cookie from a logged-in
-	// session. When set it is used directly and no login is attempted.
+	// session.
 	Session string
 	// IncludeNSFW requests NSFW results (reddit's include_over_18=on).
 	IncludeNSFW bool
 }
 
-// Complete reports whether any usable credential is present.
+// Complete reports whether a session cookie is present.
 func (c Config) Complete() bool {
-	if strings.TrimSpace(c.Session) != "" {
-		return true
-	}
-	return strings.TrimSpace(c.Username) != "" && strings.TrimSpace(c.Password) != ""
+	return strings.TrimSpace(c.Session) != ""
 }
 
-// Settings declares the account and options the plugin needs. The secret fields
-// are write-only so the app never renders the stored value back. The session
+// Settings declares the account and options the plugin needs. The secret field
+// is write-only so the app never renders the stored value back. The session
 // field's help carries the signed-in account name when it is known.
 func (p *Plugin) Settings() []pluginapi.SettingField {
 	p.maybeFetchAccount()
 	return []pluginapi.SettingField{
-		{
-			Name:        "username",
-			Label:       "reddit username",
-			Kind:        "text",
-			Placeholder: "your reddit username",
-			Help:        "Used to log in. Ignored when a session cookie is set.",
-		},
-		{
-			Name:  "password",
-			Label: "reddit password",
-			Kind:  "password",
-			Help:  "Used to log in. Ignored when a session cookie is set.",
-		},
 		{
 			Name:  "session",
 			Label: "reddit_session cookie",
@@ -70,14 +49,12 @@ func (p *Plugin) Settings() []pluginapi.SettingField {
 	}
 }
 
-// Configure caches the account the host pushed. It drops any cached login
-// session and account name, since the credentials may have changed, then starts
-// a background lookup of the account the new session belongs to. The library
-// client's gallery cache is kept.
+// Configure caches the account the host pushed. It drops the cached account name
+// since the session may have changed, then starts a background lookup of the
+// account the new session belongs to. The library client's gallery cache is
+// kept.
 func (p *Plugin) Configure(values map[string]string) {
 	cfg := Config{
-		Username:    strings.TrimSpace(values["username"]),
-		Password:    strings.TrimSpace(values["password"]),
 		Session:     strings.TrimSpace(values["session"]),
 		IncludeNSFW: settingBool(values["include_nsfw"]),
 	}
@@ -91,11 +68,7 @@ func (p *Plugin) Configure(values map[string]string) {
 	if client == nil {
 		client = p.oldClient()
 	}
-	client.SetAuth(oldreddit.Auth{
-		Session:  cfg.Session,
-		Username: cfg.Username,
-		Password: cfg.Password,
-	})
+	client.SetAuth(oldreddit.Auth{Session: cfg.Session})
 	client.SetOptions(oldreddit.Options{IncludeNSFW: cfg.IncludeNSFW})
 	p.maybeFetchAccount()
 }

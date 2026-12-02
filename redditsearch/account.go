@@ -8,16 +8,12 @@ import (
 // signed in as. Settings is read live when the admin page renders its plugin
 // settings, so the name appears without a restart.
 func (p *Plugin) sessionHelp() string {
-	const base = "Recommended. From a logged-in old.reddit.com session: DevTools → Application → Cookies → reddit_session. Skips login and is more reliable than a password."
+	const base = "From a logged-in old.reddit.com session: DevTools → Application → Cookies → reddit_session."
 	p.mu.Lock()
 	account := p.account
-	username := p.cfg.Username
 	p.mu.Unlock()
 	if account != "" {
 		return "Signed in as u/" + account + ". " + base
-	}
-	if username != "" {
-		return "Logging in as u/" + username + ". " + base
 	}
 	return base
 }

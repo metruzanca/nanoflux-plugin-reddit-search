@@ -37,7 +37,7 @@ var readme string
 const userAgent = oldreddit.DefaultUserAgent
 
 // notConfigured is the message shown when the plugin has no usable account.
-const notConfigured = "reddit is not configured: set a reddit_session cookie, or a username and password, in the admin plugins page"
+const notConfigured = "reddit is not configured: set a reddit_session cookie in the admin plugins page"
 
 // Plugin is the reddit search Fetcher. It holds the configured account and a
 // cached logged-in library client; nanoflux keeps one instance alive for the
@@ -62,9 +62,8 @@ var (
 )
 
 // Meta declares the plugin and its browser User-Agent. RawNetwork is set because
-// a username/password login needs its own cookie-handling HTTP client; the
-// search fetches themselves still go through the host so its rate-limit pacing
-// applies.
+// the account lookup needs its own cookie-handling HTTP client; the fetches
+// themselves still go through the host so its rate-limit pacing applies.
 func (*Plugin) Meta() pluginapi.Meta {
 	return pluginapi.Meta{
 		Name:       Name,
