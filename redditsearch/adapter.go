@@ -140,6 +140,13 @@ func (p *Plugin) items(posts []oldreddit.Post, search bool) []pluginapi.Item {
 		if post.Author != "" {
 			it.Categories = append(it.Categories, "u/"+post.Author)
 		}
+		// Reddit calls self posts text posts. Tag them as such at ingest even
+		// when the body is short, because the site's post type is authoritative.
+		// post.Kind also catches search results, whose parser does not set
+		// IsSelf.
+		if post.IsSelf || post.Kind() == oldreddit.KindText {
+			it.Categories = append(it.Categories, pluginapi.CategoryTypeText)
+		}
 
 		dest := post.Destination
 		if search {

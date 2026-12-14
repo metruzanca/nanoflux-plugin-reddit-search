@@ -253,6 +253,12 @@ func TestFetchListing(t *testing.T) {
 	if self.ImageURL != "" {
 		t.Errorf("self should not use a listing thumbnail: %q", self.ImageURL)
 	}
+	if len(self.Categories) != 3 || self.Categories[0] != "r/lounge" || self.Categories[1] != "u/bob" || self.Categories[2] != pluginapi.CategoryTypeText {
+		t.Errorf("self Categories = %v, want subreddit, author and %s", self.Categories, pluginapi.CategoryTypeText)
+	}
+	if len(first.Categories) != 2 {
+		t.Errorf("link post should not be tagged as text: %v", first.Categories)
+	}
 
 	img := res.Items[2]
 	if img.ImageURL != "https://i.redd.it/img1.jpeg" {
@@ -260,6 +266,25 @@ func TestFetchListing(t *testing.T) {
 	}
 	if !strings.Contains(img.Summary, `<img src="https://i.redd.it/img1.jpeg"`) {
 		t.Errorf("image summary = %q", img.Summary)
+	}
+}
+
+func TestSearchTextPostTagged(t *testing.T) {
+	p := &Plugin{}
+	// The library's search parser does not set IsSelf, so a self post is
+	// recognized by its reddit permalink destination.
+	got := p.items([]oldreddit.Post{
+		{Fullname: "t3_self", Destination: "https://www.reddit.com/r/lounge/comments/self/hello/"},
+		{Fullname: "t3_link", Destination: "https://example.com/article"},
+	}, true)
+	if len(got) != 2 {
+		t.Fatalf("items = %d", len(got))
+	}
+	if len(got[0].Categories) != 1 || got[0].Categories[0] != pluginapi.CategoryTypeText {
+		t.Errorf("self search item Categories = %v, want [%s]", got[0].Categories, pluginapi.CategoryTypeText)
+	}
+	if len(got[1].Categories) != 0 {
+		t.Errorf("link search item should not be tagged as text: %v", got[1].Categories)
 	}
 }
 

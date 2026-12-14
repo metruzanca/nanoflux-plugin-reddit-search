@@ -91,3 +91,5 @@ feed editor.
   "load older" to page further back.
 - Card kinds and modal media are resolved from the post's destination, so link
   and gallery posts classify correctly without reddit's preview thumbnails.
+- A link post is tagged with its destination's domain; a text post is tagged
+  `type:text`, so the tag filter can show or hide it.
